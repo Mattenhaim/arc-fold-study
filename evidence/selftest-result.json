@@ -1,0 +1,65 @@
+{
+  "suite": "orbit_film Node standard-library self-test",
+  "timestampUtc": "2026-12-28T12:15:01.268Z",
+  "runtime": "v24.18.0",
+  "result": "PASS",
+  "checksPassed": 7,
+  "checksFailed": 0,
+  "scope": "timeline, deterministic geometry, configuration bounds, source contract; no browser pixels/codecs tested",
+  "derivedValues": {
+    "fps": 24,
+    "frameCount": 432,
+    "durationSeconds": 18,
+    "shotFrameCounts": [
+      72,
+      84,
+      96,
+      98,
+      82
+    ],
+    "maxObservedOneFrameJointDeltaRadians": 0.034604824,
+    "minimumLampHeadClearancePx": 130.800209,
+    "palettes": [
+      "silver",
+      "bronze",
+      "blue"
+    ]
+  },
+  "checks": [
+    {
+      "id": "Q1",
+      "label": "18 seconds is exactly 432 frames at 24 fps",
+      "result": "PASS"
+    },
+    {
+      "id": "Q2",
+      "label": "five shot ranges cover all 432 frames once",
+      "result": "PASS"
+    },
+    {
+      "id": "Q3",
+      "label": "folding envelope begins closed and settles open without angle jumps",
+      "result": "PASS"
+    },
+    {
+      "id": "Q4",
+      "label": "arm/head lengths, finite key points, and head-to-table clearance hold across every frame",
+      "result": "PASS"
+    },
+    {
+      "id": "Q5",
+      "label": "configuration is bounded and unknown palette has deterministic fallback",
+      "result": "PASS"
+    },
+    {
+      "id": "Q6",
+      "label": "render dimensions and video format candidates meet brief",
+      "result": "PASS"
+    },
+    {
+      "id": "Q7",
+      "label": "every enabled light cone preserves left-to-left and right-to-right world-X ordering; zero brightness disables it",
+      "result": "PASS"
+    }
+  ]
+}

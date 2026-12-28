@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11181b">
+  <meta name="description" content="弧光 02 可折叠阅读灯：18 秒离线产品概念短片，含逐帧控制、原创配色和无声视频导出。">
+  <title>弧光 02 · 光线的折叠方式</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#showreel" aria-label="弧光 02 影片首页"><span class="mark" aria-hidden="true"></span><span>ARC <i>/</i> 02</span></a>
+      <div class="mast-note">OBJECT STUDY <span>·</span> 001</div>
+      <div class="offline-tag"><span class="dot"></span>离线可用&nbsp; / &nbsp;原创概念片</div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A READING LIGHT, IN MOTION</p>
+        <h1 id="page-title">光线的折叠方式<span>。</span></h1>
+      </div>
+      <p class="intro-side">两处铰点，轻轻展开<br>把一小片安静，留给正在读的这一页。</p>
+    </section>
+
+    <section class="film-card" id="showreel" aria-label="弧光 02 产品介绍动画">
+      <div class="canvas-wrap">
+        <canvas id="film" width="1440" height="810" aria-label="弧光 02 阅读灯从折叠到展开的 18 秒动画">
+          此页面需要支持 Canvas 2D 的现代浏览器。
+        </canvas>
+      </div>
+      <div class="transport">
+        <div class="transport-top">
+          <div class="buttons" aria-label="播放控制">
+            <button class="icon-button" id="step-back" type="button" aria-label="后退一帧" title="后退一帧">−1</button>
+            <button class="play-button" id="play" type="button" aria-label="播放影片">Play</button>
+            <button class="icon-button" id="step-forward" type="button" aria-label="前进一帧" title="前进一帧">+1</button>
+            <button class="icon-button replay-button" id="replay" type="button" aria-label="从头重播" title="从头重播">↺</button>
+          </div>
+          <div class="time-group"><span id="frame-readout">001 / 432</span><span class="time-separator">·</span><span id="time-readout">00:00.00&nbsp; / &nbsp;00:18.00</span></div>
+        </div>
+        <label class="sr-only" for="seek">影片帧位置</label>
+        <input id="seek" class="seek" type="range" min="0" max="431" step="1" value="0">
+        <nav class="shots" aria-label="跳转分镜">
+          <button type="button" data-frame="0"><span>01</span>收纳</button>
+          <button type="button" data-frame="72"><span>02</span>展开</button>
+          <button type="button" data-frame="156"><span>03</span>调角</button>
+          <button type="button" data-frame="252"><span>04</span>阅读</button>
+          <button type="button" data-frame="350"><span>05</span>落版</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="settings" aria-label="影片自定义">
+      <div class="setting-card palette-card">
+        <label for="palette"><span class="setting-kicker">FINISH / 01</span><strong>外壳配色</strong></label>
+        <select id="palette">
+          <option value="silver">雾银 · MIST</option>
+          <option value="bronze">浅铜 · DUNE</option>
+          <option value="blue">青曜 · TIDAL</option>
+        </select>
+      </div>
+      <div class="setting-card brightness-card">
+        <div class="brightness-heading"><label for="brightness"><span class="setting-kicker">LIGHT / 02</span><strong>光感设定</strong></label><output id="brightness-readout" for="brightness">72%</output></div>
+        <input id="brightness" type="range" min="0" max="100" value="72" step="1">
+        <div class="range-labels"><span>柔和</span><span>明亮</span></div>
+      </div>
+      <div class="export-card">
+        <span class="setting-kicker">SAVE A FRAME / FILM</span>
+        <div class="export-buttons">
+          <button class="secondary-button" id="save-cover" type="button"><span aria-hidden="true">↗</span> 导出封面 PNG</button>
+          <button class="primary-button" id="save-film" type="button"><span aria-hidden="true">↓</span> 下载无声短片</button>
+        </div>
+      </div>
+    </section>
+    <button class="secondary-button" type="button" hidden id="cancel-export">取消逐帧导出</button>
+    <p id="export-status" class="status" aria-live="polite">选择配色和光感，再播放、逐帧检查或跳转分镜。</p>
+
+    <footer class="footer">
+      <span>虚构独立设计品 · 概念视觉，不代表实测规格</span>
+      <span>CANVAS 2D&nbsp; / &nbsp;432 FRAMES&nbsp; / &nbsp;NO SOUND</span>
+    </footer>
+  </main>
+  <script src="webm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

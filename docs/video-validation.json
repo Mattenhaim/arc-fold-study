@@ -1,0 +1,18 @@
+{
+  "suite": "orbit_film full MP4 decode validation",
+  "timestampUtc": "2026-12-28T12:15:04.307Z",
+  "inputFile": "arc-02-silent-18s.mp4",
+  "copyFile": null,
+  "fileBytes": 752208,
+  "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "python": "3.12.10",
+  "imageioFfmpeg": "0.8.1",
+  "videoStream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1440x810, 331 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+  "duration": "00:00:18.00",
+  "decodedFrames": 432,
+  "audioStreamPresent": false,
+  "decodeExitCode": 0,
+  "decodeThreads": 2,
+  "result": "PASS",
+  "sha256": "e9e6a48de3749bb026b4fa81f96b47fd5b0d651061ee3805caa4266ab1b1994c"
+}

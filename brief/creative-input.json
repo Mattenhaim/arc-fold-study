@@ -1,0 +1,49 @@
+{
+  "title": "弧光 02 · 可折叠阅读灯",
+  "origin": "为折叠阅读灯创作的虚构产品视觉简报，参数均为合成数据",
+  "render": {
+    "logicalWidth": 1440,
+    "logicalHeight": 810,
+    "fps": 24,
+    "frameCount": 432,
+    "durationSeconds": 18,
+    "continuousTimeline": true,
+    "camera": "fixed, front three-quarter studio tabletop composition"
+  },
+  "configurableBrightnessPercent": [0, 100],
+  "fictionalConceptParameters": {
+    "articulatedJoints": 2,
+    "foldedProfileMm": 62,
+    "nominalReachMm": 410,
+    "nominalHeadTiltDegrees": 34,
+    "touchLightLevels": 3,
+    "status": "synthetic motion-design values only; not measured, validated, or a product claim"
+  },
+  "readingSceneProp": "one proportional, open book spread under the projected light pool; drawn with native Canvas paths and print-like rules",
+  "geometry": {
+    "root": { "x": 705, "y": 575 },
+    "armLengthsPx": [204, 164],
+    "headLengthPx": 130,
+    "heroScale": 1.18,
+    "heroVerticalShiftPx": -22,
+    "tableSurfaceY": 568,
+    "stowedAnglesRadians": [-1.05, 2.9],
+    "readingAnglesRadians": [-1.53, -0.43],
+    "secondArmUnwrappedRotationRadians": [2.9, 5.853185307179586],
+    "headAimRadians": [-1.34, -0.36],
+    "minimumLampHeadClearancePx": 1
+  },
+  "paletteKeys": ["silver", "bronze", "blue"],
+  "shots": [
+    { "id": "01", "name": "收纳", "firstFrame": 0, "lastFrame": 71, "action": "闭合姿态，桌面器物静置" },
+    { "id": "02", "name": "展开", "firstFrame": 72, "lastFrame": 155, "action": "第一、第二灯臂沿各自铰点连续旋转" },
+    { "id": "03", "name": "调角", "firstFrame": 156, "lastFrame": 251, "action": "灯头调整，器物结构和轮廓标注完整呈现" },
+    { "id": "04", "name": "阅读", "firstFrame": 252, "lastFrame": 349, "action": "灯光在桌面形成光锥和光池，展示概念光感" },
+    { "id": "05", "name": "落版", "firstFrame": 350, "lastFrame": 431, "action": "品牌字标和概念提示收束" }
+  ],
+  "restrictions": [
+    "all product art and stage drawing is local Canvas 2D code",
+    "no network requests, external assets, third-party code, real brands, music, audio or video",
+    "no claim of measured, verified or manufactured product performance"
+  ]
+}
