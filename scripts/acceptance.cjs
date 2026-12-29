@@ -23,12 +23,16 @@ for (const row of entries) {
   assert.equal(digest(data), hash, filename + ' digest');
   hashes.set(filename, hash);
 }
-for (const name of ['README.md','index.html','styles.css','app.js','webm.js','brief/creative-input.json','brief/原始委托.md','docs/RUBRIC.md','docs/来源与授权.md',video,'scripts/acceptance.cjs','scripts/verify-mp4.cjs','scripts/selftest.cjs','docs/README.md','docs/video-validation.json','evidence/selftest-result.json']) assert.ok(hashes.has(name), 'missing ' + name);
+for (const name of ['README.md','index.html','styles.css','app.js','webm.js','brief/creative-input.json','brief/原始委托.md','docs/RUBRIC.md','docs/来源与授权.md',video,'scripts/acceptance.cjs','scripts/playback.cjs','scripts/verify-mp4.cjs','scripts/selftest.cjs','docs/README.md','docs/video-validation.json','evidence/selftest-result.json']) assert.ok(hashes.has(name), 'missing ' + name);
 console.log(process.platform, os.release(), process.arch, 'Node', process.version);
 console.log('PASS inventory:', hashes.size, 'files checked by size and SHA-256');
 const run = (script, args=[]) => JSON.parse(execFileSync(process.execPath, [path.join(__dirname, script), ...args], {
   cwd: root, encoding: 'utf8', env: { ...process.env, ARC_VERIFY_READ_ONLY: '1' }, timeout: 120000
 }));
+const playback = run('playback.cjs');
+assert.equal(playback.result,'PASS');
+assert.ok(playback.checks >= 60);
+console.log('PASS playback:', playback.checks, 'transport checks on a controlled clock');
 const live = run('selftest.cjs');
 const saved = JSON.parse(fs.readFileSync(path.join(root,'evidence/selftest-result.json'),'utf8'));
 const d = live.derivedValues;

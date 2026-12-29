@@ -537,10 +537,18 @@
       rafId = requestAnimationFrame(tick);
     };
 
-    playButton.addEventListener('click', () => setPlaying(!playing));
+    const playFromStart = () => {
+      setPlaying(false);
+      paint(0);
+      setPlaying(true);
+    };
+    playButton.addEventListener('click', () => {
+      if (!playing && currentFrame === TOTAL_FRAMES - 1) playFromStart();
+      else setPlaying(!playing);
+    });
     document.getElementById('step-back').addEventListener('click', () => { setPlaying(false); paint(currentFrame - 1); });
     document.getElementById('step-forward').addEventListener('click', () => { setPlaying(false); paint(currentFrame + 1); });
-    document.getElementById('replay').addEventListener('click', () => { setPlaying(false); paint(0); });
+    document.getElementById('replay').addEventListener('click', playFromStart);
     seek.addEventListener('input', () => { setPlaying(false); paint(Number(seek.value)); });
     paletteSelect.addEventListener('change', () => paint(currentFrame));
     brightness.addEventListener('input', () => {
