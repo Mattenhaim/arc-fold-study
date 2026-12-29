@@ -11,7 +11,7 @@
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
-html { min-width: 320px; background: var(--page); scroll-behavior: smooth; }
+html { min-width: 280px; background: var(--page); scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--text);
@@ -88,7 +88,7 @@ select { max-width: 145px; min-width: 126px; padding: 9px 22px 9px 9px; color: #
 @media (min-width: 1500px) {
   .shell { width: calc(100% - 100px); }
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .shell { width: calc(100% - 28px); }
   .masthead { height: 58px; gap: 12px; }
   .mast-note { display: none; }
@@ -115,12 +115,18 @@ select { max-width: 145px; min-width: 126px; padding: 9px 22px 9px 9px; color: #
   .status { font-size: 9px; }
   .footer { flex-direction: column; gap: 7px; font-size: 8px; }
 }
-@media (max-width: 390px) {
+@media (max-width: 460px) {
   .shell { width: calc(100% - 20px); }
   .intro-side { max-width: none; }
-  .time-group { gap: 4px; letter-spacing: 0; }
-  .replay-button { display: none; }
-  .shots button { font-size: 8px; }
+  .transport-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
+  .buttons { display: grid; grid-template-columns: 1fr 1.6fr 1fr 1fr; gap: 7px; }
+  .buttons button { height: 38px; }
+  .time-group { justify-content: space-between; gap: 5px; font-size: 11px; letter-spacing: 0; }
+  .time-separator { display: none; }
+  .shots button { min-height: 37px; font-size: 11px; }
+  .shots button span { font-size: 9px; }
+  .export-buttons { flex-wrap: wrap; }
+  .export-buttons button { min-width: 104px; min-height: 38px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

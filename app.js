@@ -40,10 +40,15 @@
     }
     return bottom;
   };
-  const resolveConfig = (config = {}) => ({
-    palette: PALETTES[config.palette] ? config.palette : 'silver',
-    brightness: clamp(Number.isFinite(Number(config.brightness)) ? Number(config.brightness) : 72, 0, 100)
-  });
+  const resolveConfig = (config = {}) => {
+    const { palette, brightness } = config || {};
+    const known = typeof palette === 'string' && Object.prototype.hasOwnProperty.call(PALETTES, palette);
+    const level = typeof brightness === 'number' || typeof brightness === 'string' ? Number(brightness) : NaN;
+    return {
+      palette: known ? palette : 'silver',
+      brightness: clamp(Number.isFinite(level) ? level : 72, 0, 100)
+    };
+  };
 
   /* Pure geometry: same input always returns the same articulated pose. */
   function computePoseAtFrame(frame) {
@@ -514,7 +519,7 @@
     const setPlaying = (value) => {
       playing = value;
       playButton.textContent = value ? 'Pause' : 'Play';
-      playButton.setAttribute('aria-label', value ? 'Pause film' : 'Play film');
+      playButton.setAttribute('aria-label', value ? '暂停影片' : '播放影片');
       if (value) { lastRaf = performance.now(); rafId = requestAnimationFrame(tick); }
       else cancelAnimationFrame(rafId);
     };

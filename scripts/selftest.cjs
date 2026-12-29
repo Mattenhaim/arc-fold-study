@@ -56,7 +56,13 @@ check('Q4', 'arm/head lengths, finite key points, and head-to-table clearance ho
 });
 
 check('Q5', 'configuration is bounded and unknown palette has deterministic fallback', () => {
-  assert.equal(film.resolveConfig({ palette: 'outside', brightness: -500 }).palette, 'silver');
+  for (const palette of ['outside', 'constructor', 'toString', '__proto__', 'valueOf', 'hasOwnProperty', '', null, ['blue'], {}]) {
+    assert.equal(film.resolveConfig({ palette, brightness: -500 }).palette, 'silver');
+  }
+  for (const palette of ['silver', 'bronze', 'blue']) {
+    assert.deepEqual(film.resolveConfig({ palette, brightness: '72' }), { palette, brightness: 72 });
+  }
+  assert.deepEqual(film.resolveConfig(null), { palette: 'silver', brightness: 72 });
   assert.equal(film.resolveConfig({ palette: 'blue', brightness: -500 }).brightness, 0);
   assert.equal(film.resolveConfig({ palette: 'silver', brightness: 0 }).brightness, 0);
   assert.equal(film.resolveConfig({ palette: 'bronze', brightness: 800 }).brightness, 100);
